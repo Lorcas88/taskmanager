@@ -36,8 +36,6 @@ Permitir registrar usuarios, asignar tareas y dar seguimiento al trabajo de un e
 
 ## Reglas de negocio
 
-## Reglas de negocio
-
 - Un usuario debe estar registrado para iniciar sesión.
 - Solo los administradores pueden asignar tareas.
 - Cada tarea debe tener título, descripción, estado y responsable.
@@ -71,3 +69,7 @@ Flujo:
 1. Selecciona un usuario.
 2. Crea una tarea.
 3. La asigna al usuario.
+
+## Diagrama de flujo
+
+![Diagrama de flujo](docs/img/diagram.png)
