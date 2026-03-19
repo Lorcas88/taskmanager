@@ -15,3 +15,21 @@ Permitir registrar usuarios, asignar tareas y dar seguimiento al trabajo de un e
 - JavaScript
 - CSS
 - HTML
+
+## Requerimientos del sistema
+
+### Funcionales
+
+- Registro de usuarios
+- Inicio de sesión
+- Crear tareas
+- Asignar tareas
+- Actualizar tareas
+- Eliminar tareas
+
+### No funcionales
+
+- Interfaz responsiva
+- Validación de formularios
+- Persistencia de datos
+- Código documentado
