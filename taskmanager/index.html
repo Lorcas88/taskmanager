@@ -1,8 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- CSS Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!-- CSS -->
     <link rel="stylesheet" href="./assets/css/style.css" />
     <title>Gestor de Tareas Colaborativo</title>
   </head>
@@ -10,35 +18,46 @@
     <!-- Encabvezado -->
     <header>
       <!-- Navegación -->
-      <nav>
-        <a href="">Inicio</a>
-        <a href="">Registro</a>
-        <a href="">Iniciar sesión</a>
+      <nav class="navbar navbar-expand-lg bg-body-tertiary py-3 border-bottom">
+        <div class="container-lg">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a href="" class="nav-link me-3">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a href="" class="nav-link me-3">Registro</a>
+            </li>
+            <li class="nav-item">
+              <a href="" class="nav-link me-3">Iniciar sesión</a>
+            </li>
+          </ul>
+        </div>
       </nav>
     </header>
     <!-- Contenido principal -->
-    <main>
+    <main class="container-lg py-4">
       <h1>Gestor de Tareas Colaborativo</h1>
-      <h2>Organiza tareas de tu equipo</h2>
-      <p>
-        Asigna tareas a usuarios y haz seguimiento del trabajo de forma simple.
-      </p>
       <!-- Gestión -->
       <section>
+        <h2>Organiza tareas de tu equipo</h2>
+        <p class="text-secondary">
+          Asigna tareas a usuarios y haz seguimiento del trabajo de forma
+          simple.
+        </p>
         <!-- Usuarios -->
         <article>
           <h3>Usuarios</h3>
-          <p>Visualizar usuarios registrados.</p>
+          <p class="text-secondary">Visualizar usuarios registrados.</p>
         </article>
         <!-- Tareas -->
         <article>
           <h3>Tareas</h3>
-          <p>Crear y asignar tareas.</p>
+          <p class="text-secondary">Crear y asignar tareas.</p>
         </article>
         <!-- Seguimiento -->
         <article>
           <h3>Seguimiento</h3>
-          <p>Ver progreso del equipo.</p>
+          <p class="text-secondary">Ver progreso del equipo.</p>
         </article>
       </section>
     </main>
