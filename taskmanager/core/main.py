@@ -1,19 +1,22 @@
-from storage import initialize_files
-from users import register_user, list_users
-from tasks import create_task, list_tasks, assign_task, update_state_task
+# from storage import initialize_files
+from users import register_user, list_users, get_user
+from tasks import create_task, list_tasks, get_task, assign_task, update_state_task, delete_task
 
-initialize_files()
+# initialize_files()
 
 def show_menu():
     while True:
         print("\nGestor de Tareas Colaborativo")
         print("1. Registrar usuario")
         print("2. Listar usuarios")
-        print("3. Crear tarea")
-        print("4. Listar tareas")
-        print("5. Asignar tarea")
-        print("6. Actualizar estado de tarea")
-        print("7. Salir")
+        print("3. Mostrar usuario por id")
+        print("4. Crear tarea")
+        print("5. Listar tareas")
+        print("6. Mostrar tarea por id")
+        print("7. Asignar tarea")
+        print("8. Actualizar estado de tarea")
+        print("9. Eliminar tarea")
+        print("0. Salir")
 
         option = input("Selecciona una opción: ")
 
@@ -30,17 +33,27 @@ def show_menu():
                 print(user)
 
         elif option == "3":
+            print("\nDetalle usuario:")
+            id = input("Ingresa ID de usuario: ")
+            print(get_user(int(id)))
+
+        elif option == "4":
             title = input("Título: ")
             description = input("Descripción: ")
             task = create_task(title, description)
             print("Tarea creada:", task)
 
-        elif option == "4":
+        elif option == "5":
             print("\nTareas en sistema:")
             for task in list_tasks():
                 print(task)
 
-        elif option == "5":
+        elif option == "6":
+            print("\nDetalle de tarea:")
+            id = input("Ingresa ID de tarea: ")
+            print(get_task(int(id)))
+
+        elif option == "7":
             task_id = int(input("ID de la tarea a asignar: "))
             user_id = int(input("ID del usuario: "))
             task = assign_task(task_id, user_id)
@@ -49,7 +62,7 @@ def show_menu():
             else:
                 print("No se encontró la tarea.")
 
-        elif option == "6":
+        elif option == "8":
             task_id = int(input("ID de la tarea a actualizar: "))
             state = input("Nuevo estado (pendiente/en progreso/completada): ")
             task = update_state_task(task_id, state)
@@ -58,7 +71,11 @@ def show_menu():
             else:
                 print("No se encontró la tarea.")
 
-        elif option == "7":
+        elif option == "9":
+            task_id = int(input("ID de la tarea a eliminar: "))
+            task = delete_task(task_id)
+        
+        elif option == "0":
             print("Saliendo del sistema.")
             break
 

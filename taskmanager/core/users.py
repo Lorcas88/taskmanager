@@ -1,15 +1,30 @@
-from storage import save_user, read_users
+from base import get_all, get_id, create
+import os
+
+# Obtener la ruta base del proyecto
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+
+# Ruta de los archivos
+USERS_FILE = os.path.join(BASE_DIR, "data", "users.json")
+
+def list_users():
+    return get_all(USERS_FILE)
+
+def get_user(id):
+    return get_id(USERS_FILE, id)
 
 def register_user(name, email, role="collaborator"):
-    users = read_users()
+    users = list_users()  
+    if users:
+        id = users[-1]["id"] + 1
+    else:
+        id = 1
+
     user = {
-        "id": len(users) + 1,
+        "id": id,
         "name": name,
         "email": email,
         "role": role
     }
-    save_user(user)
+    create(USERS_FILE, user)
     return user
-
-def list_users():
-    return read_users()
