@@ -1,5 +1,8 @@
+from storage import initialize_files
 from users import register_user, list_users
 from tasks import create_task, list_tasks, assign_task, update_state_task
+
+initialize_files()
 
 def show_menu():
     while True:
