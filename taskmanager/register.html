@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-bs-theme="dark">
+<html lang="es" data-bs-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,7 +18,9 @@
     <!-- Formulario -->
     <main class="container-lg py-4 col-md-6 col-lg-5 col-xl-4">
       <h1 class="mb-3">Registro de usuario</h1>
-      <form>
+      <form id="register-form" novalidate>
+        <!-- Mensaje de formulario -->
+        <div id="message"></div>
         <!-- Nombre de usuario -->
         <div class="mb-3">
           <label for="username" class="form-label">Nombre de usuario</label>
@@ -32,16 +34,23 @@
         <!-- Contraseña -->
         <div class="mb-3">
           <label for="password" class="form-label">Contraseña</label>
-          <input type="password" id="password" class="form-control" required />
+          <!-- Validación contraseña: 8 caracteres, una mayúscula, una minúscula, un número y un símbolo -->
+          <input
+            type="password"
+            id="password"
+            class="form-control"
+            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$"
+            required
+          />
         </div>
         <!-- Confirmación contraseña -->
         <div class="mb-3">
-          <label for="confirmPassword" class="form-label"
+          <label for="confirm-password" class="form-label"
             >Confirmación contraseña</label
           >
           <input
             type="password"
-            id="confirmPassword"
+            id="confirm-password"
             class="form-control"
             required
           />
@@ -56,5 +65,11 @@
     </main>
     <!-- Footer -->
     <footer></footer>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./assets/js/script.js"></script>
   </body>
 </html>
