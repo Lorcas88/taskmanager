@@ -4,3 +4,7 @@ class ValidationError(Exception):
 
 class DuplicateDataError(ValidationError):
     pass
+
+
+class DatabaseConnectionError(Exception):
+    pass
