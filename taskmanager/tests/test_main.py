@@ -9,6 +9,7 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 from core import main
+from core.exceptions import DuplicateDataError, ValidationError
 
 class MainMenuTests(unittest.TestCase):
     def run_menu(self, inputs):
@@ -89,6 +90,18 @@ class MainMenuTests(unittest.TestCase):
             self.run_menu(["9", "3", "0"])
 
         delete_task.assert_called_once_with(3)
+
+    def test_register_user_option_handles_duplicate_data(self):
+        with patch("core.main.register_user", side_effect=DuplicateDataError("Ya existe un usuario con ese correo.")):
+            output = self.run_menu(["1", "Carlo", "carlo@mail.com", "administrador", "0"])
+
+        self.assertIn("Ya existe un usuario con ese correo.", output)
+
+    def test_update_task_state_option_handles_invalid_state(self):
+        with patch("core.main.update_state_task", side_effect=ValidationError("El estado no es válido.")):
+            output = self.run_menu(["8", "2", "cerrada", "0"])
+
+        self.assertIn("El estado no es válido.", output)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 import os
 
 from .base import get_all, get_id, create
+from .exceptions import DuplicateDataError
 from .models import User
 
 # Obtener la ruta base del proyecto
@@ -16,7 +17,13 @@ def get_user(id):
     return get_id(USERS_FILE, id)
 
 def register_user(name, email, role="collaborator"):
-    users = list_users()  
+    users = list_users()
+    normalized_email = email.strip().lower()
+
+    for user in users:
+        if user["email"].strip().lower() == normalized_email:
+            raise DuplicateDataError("Ya existe un usuario con ese correo.")
+
     if users:
         id = users[-1]["id"] + 1
     else:

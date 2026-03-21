@@ -1,5 +1,6 @@
 from .users import register_user, list_users, get_user
 from .tasks import create_task, list_tasks, get_task, assign_task, update_state_task, delete_task
+from .exceptions import ValidationError
 
 def show_menu():
     while True:
@@ -18,11 +19,14 @@ def show_menu():
         option = input("Selecciona una opción: ")
 
         if option == "1":
-            name = input("Nombre: ")
-            email = input("Correo: ")
-            role = input("Rol (administrador/colaborador): ")
-            user = register_user(name, email, role)
-            print("Usuario registrado:", user)
+            try:
+                name = input("Nombre: ")
+                email = input("Correo: ")
+                role = input("Rol (administrador/colaborador): ")
+                user = register_user(name, email, role)
+                print("Usuario registrado:", user)
+            except ValidationError as error:
+                print(error)
 
         elif option == "2":
             print("\nUsuarios registrados:")
@@ -35,10 +39,13 @@ def show_menu():
             print(get_user(int(id)))
 
         elif option == "4":
-            title = input("Título: ")
-            description = input("Descripción: ")
-            task = create_task(title, description)
-            print("Tarea creada:", task)
+            try:
+                title = input("Título: ")
+                description = input("Descripción: ")
+                task = create_task(title, description)
+                print("Tarea creada:", task)
+            except ValidationError as error:
+                print(error)
 
         elif option == "5":
             print("\nTareas en sistema:")
@@ -60,13 +67,16 @@ def show_menu():
                 print("No se encontró la tarea.")
 
         elif option == "8":
-            task_id = int(input("ID de la tarea a actualizar: "))
-            state = input("Nuevo estado (pendiente/en progreso/completada): ")
-            task = update_state_task(task_id, state)
-            if task:
-                print("Estado actualizado: ", task)
-            else:
-                print("No se encontró la tarea.")
+            try:
+                task_id = int(input("ID de la tarea a actualizar: "))
+                state = input("Nuevo estado (pendiente/en progreso/completada): ")
+                task = update_state_task(task_id, state)
+                if task:
+                    print("Estado actualizado: ", task)
+                else:
+                    print("No se encontró la tarea.")
+            except ValidationError as error:
+                print(error)
 
         elif option == "9":
             task_id = int(input("ID de la tarea a eliminar: "))

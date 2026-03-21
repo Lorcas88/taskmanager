@@ -1,5 +1,19 @@
+from .exceptions import ValidationError
+
+
 class User:
     def __init__(self, id, name, email, role="collaborator"):
+        name = name.strip()
+        email = email.strip()
+        role = role.strip()
+
+        if not name:
+            raise ValidationError("El nombre no puede estar vacío.")
+        if not email or "@" not in email:
+            raise ValidationError("El correo no es válido.")
+        if role not in ("admin", "administrator", "administrador", "collaborator", "colaborador"):
+            raise ValidationError("El rol no es válido.")
+
         self.id = id
         self.name = name
         self.email = email
@@ -36,6 +50,17 @@ class Admin(User):
 
 class Task:
     def __init__(self, id, title, description, state="pending", assigned_to=None):
+        title = title.strip()
+        description = description.strip()
+        state = state.strip()
+
+        if not title:
+            raise ValidationError("El título no puede estar vacío.")
+        if not description:
+            raise ValidationError("La descripción no puede estar vacía.")
+        if state not in ("pending", "en progreso", "completada"):
+            raise ValidationError("El estado no es válido.")
+
         self.id = id
         self.title = title
         self.description = description
