@@ -1,5 +1,7 @@
-from base import get_all, get_id, create, update, delete
 import os
+
+from .base import get_all, get_id, create, update, delete
+from .models import Task
 
 # Obtener la ruta base del proyecto
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
@@ -20,15 +22,9 @@ def create_task(title, description):
     else:
         id = 1
 
-    task = {
-        "id": id,
-        "title": title,
-        "description": description,
-        "state": "pending",
-        "assigned_to": None
-    }
-    create(TASKS_FILE, task)
-    return task
+    task = Task(id=id, title=title, description=description)
+    create(TASKS_FILE, task.to_dict())
+    return task.to_dict()
 
 def assign_task(task_id, user_id):
     return update(TASKS_FILE, task_id, {"assigned_to": user_id})

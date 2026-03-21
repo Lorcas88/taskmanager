@@ -1,5 +1,7 @@
-from base import get_all, get_id, create
 import os
+
+from .base import get_all, get_id, create
+from .models import User
 
 # Obtener la ruta base del proyecto
 BASE_DIR = os.path.dirname(os.path.dirname(__file__))
@@ -20,11 +22,6 @@ def register_user(name, email, role="collaborator"):
     else:
         id = 1
 
-    user = {
-        "id": id,
-        "name": name,
-        "email": email,
-        "role": role
-    }
-    create(USERS_FILE, user)
-    return user
+    user = User(id=id, name=name, email=email, role=role)
+    create(USERS_FILE, user.to_dict())
+    return user.to_dict()

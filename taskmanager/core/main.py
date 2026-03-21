@@ -1,8 +1,5 @@
-# from storage import initialize_files
-from users import register_user, list_users, get_user
-from tasks import create_task, list_tasks, get_task, assign_task, update_state_task, delete_task
-
-# initialize_files()
+from .users import register_user, list_users, get_user
+from .tasks import create_task, list_tasks, get_task, assign_task, update_state_task, delete_task
 
 def show_menu():
     while True:
@@ -82,4 +79,5 @@ def show_menu():
         else:
             print("Opción no válida.")
 
-show_menu()
+if __name__ == "__main__":
+    show_menu()

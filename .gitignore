@@ -1,2 +1,3 @@
 .env
 commits.md
+__pycache__/
