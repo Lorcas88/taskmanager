@@ -22,6 +22,17 @@ class User:
             role=data.get("role", "collaborator"),
         )
 
+class Admin(User):
+    def __init__(self, id, name, email):
+        super().__init__(id=id, name=name, email=email, role="admin")
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            id=data["id"],
+            name=data["name"],
+            email=data["email"],
+        )
 
 class Task:
     def __init__(self, id, title, description, state="pending", assigned_to=None):
