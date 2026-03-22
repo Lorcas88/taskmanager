@@ -1,0 +1,46 @@
+:root {
+  --primary: #144f7f;
+  --secondary: #4a8ce2;
+  --accent: #3f9496;
+  --soft: #8ed3e3;
+  --body: #f7fbfd;
+  --text-primary: #2c3e50;
+  --text-secondary: #6c7a89;
+  --padding-y: 0.6rem;
+
+  --bs-primary: var(--primary);
+  --bs-primary-rgb: 20, 79, 127;
+
+  --bs-secondary: var(--accent);
+  --bs-secondary-rgb: 63, 148, 150;
+
+  --bs-primary-bg: var(--primary);
+  --bs-secondary-bg: var(--accent);
+}
+
+.logo {
+  height: 40px;
+}
+
+.logo-form {
+  --bs-border-color: var(--accent);
+}
+
+.logo-form img {
+  height: 60px;
+  width: auto;
+}
+
+.card-form.card {
+  --bs-card-border-color: var(--soft);
+}
+
+input.form-control {
+  --bs-border-color: var(--soft);
+  padding-block: var(--padding-y);
+}
+
+.btn {
+  padding-block: var(--padding-y);
+}
+

@@ -8,12 +8,11 @@
           <!-- Logo -->
           {% if request.resolver_match.view_name == "accounts:login" or request.resolver_match.view_name == "accounts:register" %}
             <div
-              class="form-logo d-flex justify-content-center border-bottom border-3 py-4 mb-4"
+              class="logo-form d-flex justify-content-center border-bottom border-3 py-4 mb-4"
             >
               <img
                 src="{% static 'img/logo.png' %}"
-                alt="VitalCare Logo"
-                class="logo-login"
+                alt="taskmanager Logo"
               />
             </div>
           {% endif %}

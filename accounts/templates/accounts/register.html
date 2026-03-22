@@ -1,0 +1,19 @@
+{% extends "html/base.html" %} {% load django_bootstrap5 %}
+<!-- prettier-ignore -->
+{% load static %}
+{% block title %}Registro - taskmanager{% endblock title %}
+
+{% block header %}
+{% include "html/layouts/navbar.html" %}
+{% endblock header %}
+
+<!-- prettier-ignore -->
+{% block main %}
+{% include "html/components/form.html" with title="Crear cuenta en taskmanager" %} 
+{% endblock main %}
+
+<!-- prettier-ignore -->
+{% block footer %} 
+    {% include "html/layouts/footer.html" %}
+{% endblock footer %}
+
