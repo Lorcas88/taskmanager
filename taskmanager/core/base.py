@@ -1,49 +1,55 @@
-import json
+from psycopg2.extras import RealDictCursor
+from .db import get_connection
 
-def get_id(filename, id):
-    records = get_all(filename)
-    
-    for line in records:
-        if line["id"] == id:
-            return line
+def row_to_dict(cursor, row):
+    columns = [column[0] for column in cursor.description]
+    return dict(zip(columns, row))
 
-def get_all(filename):
+
+def rows_to_dicts(cursor, rows):
+    columns = [column[0] for column in cursor.description]
+    return [dict(zip(columns, row)) for row in rows]
+
+
+def execute_query(query, values=None, fetchone=False, fetchall=False, commit=False):
+    connection = get_connection()
+    # cursor = connection.cursor()
+    cursor = connection.cursor(cursor_factory=RealDictCursor)
     try:
-        with open(filename, "r") as file:
-            return json.load(file)
-    except (FileNotFoundError, json.JSONDecodeError):
-        with open(filename, "w") as file:
-            json.dump([], file)
+        cursor.execute(query, values or ())
+        
+        if commit:
+            connection.commit()
+
+        if fetchone:
+            row = cursor.fetchone()
+            return row
+
+        if fetchall:
+            rows = cursor.fetchall()
+            return rows
+
         return []
-    
-def create(filename, data):
-    records = get_all(filename)
-    records.append(data)
+    finally:
+        cursor.close()
+        connection.close()
 
-    with open(filename, "w") as file:
-        json.dump(records, file, indent=4)
 
-def update(filename, id, new_data):
-    records = get_all(filename)
-    modified_line = None
-    for line in records:
-        if line["id"] == id:
-            line.update(new_data)
-            modified_line = line
-        
-            with open(filename, "w") as file:
-                json.dump(records, file, indent=4)
-            
-            break
-        
-    return modified_line
+def get_all(query, values=None):
+    return execute_query(query, values=values, fetchall=True)
 
-def delete(filename, id):
-    records = get_all(filename)
-    for i, record in enumerate(records):
-        if record["id"] == id:
-            records.pop(i)
-            break
-    
-    with open(filename, "w") as file:
-        json.dump(records, file, indent=4)
+
+def get_id(query, record_id):
+    return execute_query(query, values=(record_id,), fetchone=True)
+
+
+def create(query, values):
+    return execute_query(query, values=values, fetchone=True, commit=True)
+
+
+def update(query, values):
+    return execute_query(query, values=values, fetchone=True, commit=True)
+
+
+def delete(query, record_id):
+    return execute_query(query, values=(record_id,), fetchone=True, commit=True)

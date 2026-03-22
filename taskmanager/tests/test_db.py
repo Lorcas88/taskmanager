@@ -8,6 +8,7 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 from core.db import get_db_config
+from db.queries import TASK_QUERIES, USER_QUERIES
 
 class DatabaseConfigTests(unittest.TestCase):
     @patch.dict(
@@ -32,6 +33,23 @@ class DatabaseConfigTests(unittest.TestCase):
                 "password": "secret",
             },
         )
+
+    def test_user_queries_define_crud_operations(self):
+        self.assertEqual(
+            sorted(USER_QUERIES.keys()),
+            ["create", "delete", "get_all", "get_by_id", "update"],
+        )
+        self.assertIn("INSERT INTO users", USER_QUERIES["create"])
+        self.assertIn("DELETE FROM users", USER_QUERIES["delete"])
+
+    def test_task_queries_define_crud_operations(self):
+        self.assertEqual(
+            sorted(TASK_QUERIES.keys()),
+            ["assign", "create", "delete", "get_all", "get_by_id", "update", "update_state"],
+        )
+        self.assertIn("INSERT INTO tasks", TASK_QUERIES["create"])
+        self.assertIn("UPDATE tasks", TASK_QUERIES["assign"])
+        self.assertIn("DELETE FROM tasks", TASK_QUERIES["delete"])
 
 
 if __name__ == "__main__":

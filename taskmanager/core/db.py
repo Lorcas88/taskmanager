@@ -1,7 +1,10 @@
-import importlib
 import os
+from dotenv import load_dotenv
+import psycopg2
 
 from .exceptions import DatabaseConnectionError
+
+load_dotenv()
 
 def get_db_config():
     return {
@@ -13,13 +16,6 @@ def get_db_config():
     }
 
 def get_connection():
-    try:
-        psycopg2 = importlib.import_module("psycopg2")
-    except ModuleNotFoundError as error:
-        raise DatabaseConnectionError(
-            "psycopg2 no está instalado. Instala la dependencia para usar PostgreSQL."
-        ) from error
-
     try:
         return psycopg2.connect(**get_db_config())
     except psycopg2.Error as error:

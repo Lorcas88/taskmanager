@@ -4,17 +4,16 @@ from .base import get_all, get_id, create
 from .exceptions import DuplicateDataError
 from .models import User
 
-# Obtener la ruta base del proyecto
-BASE_DIR = os.path.dirname(os.path.dirname(__file__))
-
-# Ruta de los archivos
-USERS_FILE = os.path.join(BASE_DIR, "data", "users.json")
+try:
+    from ..db.queries import USER_QUERIES
+except ImportError:
+    from db.queries import USER_QUERIES
 
 def list_users():
-    return get_all(USERS_FILE)
+    return get_all(USER_QUERIES["get_all"])
 
 def get_user(id):
-    return get_id(USERS_FILE, id)
+    return get_id(USER_QUERIES["get_by_id"], id)
 
 def register_user(name, email, role="collaborator"):
     users = list_users()
@@ -30,5 +29,8 @@ def register_user(name, email, role="collaborator"):
         id = 1
 
     user = User(id=id, name=name, email=email, role=role)
-    create(USERS_FILE, user.to_dict())
-    return user.to_dict()
+    saved_user = create(
+        USER_QUERIES["create"],
+        (user.name, user.email, user.role),
+    )
+    return saved_user
