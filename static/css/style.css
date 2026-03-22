@@ -1,24 +1,36 @@
 :root {
-  --primary: #144f7f;
-  --secondary: #4a8ce2;
-  --accent: #3f9496;
-  --soft: #8ed3e3;
-  --body: #f7fbfd;
-  --text-primary: #2c3e50;
-  --text-secondary: #6c7a89;
+  --body: #0f172a; /* fondo principal (azul muy oscuro) */
+  --surface: #1e293b; /* cards / contenedores */
+  --surface-soft: #334155; /* hover / bordes suaves */
+
+  --primary: #3b82f6; /* azul vibrante */
+  --primary-hover: #2563eb;
+
+  --secondary: #22c55e; /* verde del logo */
+  --secondary-hover: #16a34a;
+
+  --accent: #f59e0b; /* naranja del check */
+  --accent-hover: #d97706;
+
+  --soft: #38bdf8; /* azul claro para detalles */
+
+  --text-primary: #e2e8f0; /* blanco suave */
+  --text-secondary: #94a3b8; /* gris azulado */
+
   --padding-y: 0.6rem;
 
+  /* Bootstrap overrides */
   --bs-primary: var(--primary);
-  --bs-primary-rgb: 20, 79, 127;
+  --bs-primary-rgb: 59, 130, 246;
 
-  --bs-secondary: var(--accent);
-  --bs-secondary-rgb: 63, 148, 150;
+  --bs-secondary: var(--secondary);
+  --bs-secondary-rgb: 34, 197, 94;
 
-  --bs-primary-bg: var(--primary);
-  --bs-secondary-bg: var(--accent);
+  --bs-primary-bg: var(--surface);
+  --bs-secondary-bg: var(--surface-soft);
 }
 
-.logo {
+header > nav a > img {
   height: 40px;
 }
 
