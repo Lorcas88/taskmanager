@@ -56,3 +56,13 @@ input.form-control {
   padding-block: var(--padding-y);
 }
 
+.home-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
+}
+
+.home-feature {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}

@@ -26,7 +26,7 @@
           <form method="POST" class="g-3 needs-validation" novalidate>
             {% csrf_token %}
 
-            {% if request.resolver_match.view_name != "schedule:delete_provider" and request.resolver_match.view_name != "schedule:delete_patient" and request.resolver_match.view_name != "schedule:delete_appointment" %}
+            {% if request.resolver_match.view_name != "task:delete_task" %}
                 {% bootstrap_form form %}
             {% endif %}
             
@@ -36,14 +36,8 @@
             {% elif request.resolver_match.view_name == "accounts:login" %}
                 {% bootstrap_button "Iniciar sesión" button_type="submit" button_class="btn-primary" %}
 
-            {% elif request.resolver_match.view_name == "schedule:create_provider" or request.resolver_match.view_name == "schedule:create_patient" or request.resolver_match.view_name == "schedule:create_appointment" %}
+            {% elif request.resolver_match.view_name == "task:create_task" %}
                 {% bootstrap_button "Publicar" button_type="submit" button_class="btn-success" %}
-
-            {% elif request.resolver_match.view_name == "schedule:update_provider" or request.resolver_match.view_name == "schedule:update_patient" or request.resolver_match.view_name == "schedule:update_appointment" %}
-                {% bootstrap_button "Editar" button_type="submit" button_class="btn-warning" %}
-
-            {% elif request.resolver_match.view_name == "schedule:delete_provider" or request.resolver_match.view_name == "schedule:delete_patient" or request.resolver_match.view_name == "schedule:delete_appointment" %}
-                {% bootstrap_button "Eliminar" button_type="submit" button_class="btn-danger" %}
 
             {% endif %}
 

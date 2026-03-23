@@ -1,0 +1,91 @@
+{% extends "html/base.html" %} {% load static %}
+<!-- prettier-ignore -->
+{% block title %}Inicio - taskmanager{% endblock title %}
+
+{% block header %}
+{% include "html/layouts/navbar.html" %}
+{% endblock header %}
+
+{% block main %}
+<section class="py-5">
+  <div class="container py-lg-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <h1 class="display-5 fw-bold mb-3">
+          Organiza tareas y colabora con tu equipo desde un solo lugar
+        </h1>
+        <p class="lead text-secondary mb-4">
+          taskmanager te permite registrar usuarios, asignar responsabilidades y
+          dar seguimiento al estado de cada tarea de forma simple.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a
+            class="btn btn-primary btn-lg px-4"
+            href="{% url 'accounts:login' %}"
+          >
+            Iniciar sesión
+          </a>
+          <a
+            class="btn btn-outline-primary btn-lg px-4"
+            href="{% url 'accounts:register' %}"
+          >
+            Crear cuenta
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card bg-body-tertiary shadow-lg border-0 rounded-4 h-100">
+          <div class="card-body p-4 p-lg-5">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div
+                class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center home-icon"
+              >
+                <i class="bi bi-kanban"></i>
+              </div>
+              <div>
+                <h2 class="h4 mb-1">Que puedes hacer aqui</h2>
+                <p class="text-secondary mb-0">
+                  Una vista clara del flujo principal del sistema.
+                </p>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-12">
+                <div class="home-feature rounded-4 p-3">
+                  <h3 class="h6 fw-semibold mb-2">Registrar usuarios</h3>
+                  <p class="mb-0 text-secondary">
+                    Crea cuentas para administradores y colaboradores.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="home-feature rounded-4 p-3">
+                  <h3 class="h6 fw-semibold mb-2">Crear y asignar tareas</h3>
+                  <p class="mb-0 text-secondary">
+                    Define tareas, asigna responsables y mantén el trabajo
+                    ordenado.
+                  </p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="home-feature rounded-4 p-3">
+                  <h3 class="h6 fw-semibold mb-2">Dar seguimiento</h3>
+                  <p class="mb-0 text-secondary">
+                    Revisa el estado de cada tarea y mantén visibilidad del
+                    avance.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock main %}
+<!-- prettier-ignore -->
+{% block footer %} 
+{% include "html/layouts/footer.html" %}
+{% endblock footer %}
+

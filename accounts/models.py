@@ -3,8 +3,9 @@ from django.db import models
 
 # Create your models here.
 class User(AbstractUser):
-    email = models.EmailField(unique=True)
+    email = models.EmailField("Correo electrónico", max_length=100, unique=True)
     role = models.CharField(
+        "Rol",
         max_length=20,
         choices=[
             ("admin", "Administrador"),
@@ -12,3 +13,4 @@ class User(AbstractUser):
         ],
         default="collaborator"
     )
+    

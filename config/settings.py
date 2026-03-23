@@ -29,8 +29,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "django_bootstrap5",
-    'accounts.apps.AccountsConfig'
+    'django_bootstrap5',
+    'accounts.apps.AccountsConfig',
+    'task.apps.TaskConfig'
 ]
 
 MIDDLEWARE = [
@@ -45,8 +46,8 @@ MIDDLEWARE = [
 ]
 
 LOGIN_URL = "accounts:login"
-LOGIN_REDIRECT_URL = "schedule:index"
-LOGOUT_REDIRECT_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "task:index_task"
+LOGOUT_REDIRECT_URL = "index"
 AUTH_USER_MODEL = "accounts.User"
 
 ROOT_URLCONF = 'config.urls'
@@ -106,9 +107,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'es-cl'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Santiago'
 
 USE_I18N = True
 
