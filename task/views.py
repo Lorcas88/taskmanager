@@ -5,6 +5,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse_lazy
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.views.generic.list import ListView
+from accounts.mixins import RoleRequiredMixin
 
 from .forms import TaskForm
 from .models import Task
@@ -64,7 +65,7 @@ def build_table_config(model, object_list):
     }
 
 # =============== BASE =============== #
-class BaseCrudView(LoginRequiredMixin):
+class BaseCrudView(RoleRequiredMixin):
     template_name = "task/crud.html"
 
 class BaseCreateUpdateView(SuccessMessageMixin, BaseCrudView):
@@ -73,7 +74,7 @@ class BaseCreateUpdateView(SuccessMessageMixin, BaseCrudView):
 class BaseDeleteView(SuccessMessageMixin, BaseCrudView, DeleteView):
     pass
 
-class BaseEntityListView(LoginRequiredMixin, ListView):
+class BaseEntityListView(RoleRequiredMixin, ListView):
     template_name = "task/index.html"
 
     # https://docs.djangoproject.com/en/6.0/ref/class-based-views/mixins-simple/#django.views.generic.base.ContextMixin.get_context_data
@@ -86,14 +87,16 @@ class BaseEntityListView(LoginRequiredMixin, ListView):
 # =============== Appointment =============== #
 class TaskIndexView(BaseEntityListView):
     model = Task
+    allowed_roles = ["admin", "collaborator"]
 
 class TaskCreateView(BaseCreateUpdateView, CreateView):
     model = Task
+    allowed_roles = ["admin"]
     form_class = TaskForm
     success_url = reverse_lazy("task:index_task")
     extra_context = { "title": "Crear tarea" }
     success_message = "Tarea creada exitosamente."
 
-    def form_valid(self, form: TaskForm):
+    def form_valid(self, form):
         form.instance.created_by = self.request.user
         return super().form_valid(form)
