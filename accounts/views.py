@@ -128,3 +128,18 @@ class UserCreateView(BaseCreateUpdateView, CreateView):
     success_url = reverse_lazy("accounts:index_user")
     extra_context = { "title": "Crear usuario" }
     success_message = "Usuario creado exitosamente."
+
+class UserUpdateView(BaseCreateUpdateView, UpdateView):
+    model = get_user_model()
+    allowed_roles = ["admin"]
+    form_class = AdminUserCreationForm
+    success_url = reverse_lazy("accounts:index_user")    
+    extra_context = { "title": "Modificar usuario" }
+    success_message = "Usuario modificado exitosamente."
+
+class UserDeleteView(BaseDeleteView, DeleteView):
+    model = get_user_model()
+    allowed_roles = ["admin"]
+    success_message = "Usuario eliminado exitosamente."
+    success_url = reverse_lazy("accounts:index_user")
+    template_name = "accounts/crud.html"

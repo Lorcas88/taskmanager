@@ -99,3 +99,18 @@ class TaskCreateView(BaseCreateUpdateView, CreateView):
     def form_valid(self, form):
         form.instance.created_by = self.request.user
         return super().form_valid(form)
+
+class TaskUpdateView(BaseCreateUpdateView, UpdateView):
+    model = Task
+    allowed_roles = ["admin"]
+    form_class = TaskForm
+    success_url = reverse_lazy("task:index_task")    
+    extra_context = { "title": "Modificar tarea" }
+    success_message = "Tarea modificada exitosamente."
+
+class TaskDeleteView(BaseDeleteView, DeleteView):
+    model = Task
+    allowed_roles = ["admin"]
+    success_message = "Tarea eliminada exitosamente."
+    success_url = reverse_lazy("task:index_task")
+    template_name = "task/crud.html"

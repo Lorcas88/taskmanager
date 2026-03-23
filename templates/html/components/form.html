@@ -39,9 +39,30 @@
             {% elif request.resolver_match.view_name == "task:create_task" or request.resolver_match.view_name == "accounts:create_user" %}
                 {% bootstrap_button "Crear" button_type="submit" button_class="btn-success" %}
 
+            {% elif request.resolver_match.view_name == "task:update_task" or request.resolver_match.view_name == "accounts:update_user" %}
+                {% bootstrap_button "Editar" button_type="submit" button_class="btn-warning" %}
+
+            {% elif request.resolver_match.view_name == "task:delete_task" or request.resolver_match.view_name == "accounts:delete_user" %}
+                {% bootstrap_button "Eliminar" button_type="submit" button_class="btn-danger" %}
             {% endif %}
 
           </form>
+
+          <div class="text-center mt-3">
+            {% if request.resolver_match.view_name == "accounts:login" or request.resolver_match.view_name == "accounts:register" %}
+              <a href="{% url 'index' %}" class="btn btn-outline-secondary">
+                Volver al inicio
+              </a>
+            {% elif request.resolver_match.namespace == "accounts" %}
+              <a href="{% url 'accounts:index_user' %}" class="btn btn-outline-secondary">
+                Volver al listado
+              </a>
+            {% elif request.resolver_match.namespace == "task" %}
+              <a href="{% url 'task:index_task' %}" class="btn btn-outline-secondary">
+                Volver al listado
+              </a>
+            {% endif %}
+          </div>
 
           <!-- Enlaces -->
           {% if request.resolver_match.view_name == "accounts:login" %}
