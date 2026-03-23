@@ -56,17 +56,21 @@ def build_table_config(model, object_list, fields=None):
     ]
 
     model_name = model._meta.model_name
+    action_count = 2
         
     return {
         "title": f"Listado de {entity_plural}",
         "title_create": f"Crear {entity}",
         "create_url_name": f"accounts:create_{model_name}",
         "edit_url_name": f"accounts:update_{model_name}",
+        "assign_url_name": None,
+        "update_state_url_name": None,
         "delete_url_name": f"accounts:delete_{model_name}",
         "no_values": f"No hay {entity_plural} inscritos.",
         "rows": rows,
         "columns": columns,
-        "colspan": len(columns) + 2,
+        "action_count": action_count,
+        "colspan": len(columns) + action_count,
     }
 
 
@@ -117,7 +121,7 @@ class RegisterView(SuccessMessageMixin, CreateView):
 
 class UserIndexView(BaseEntityListView):
     model = get_user_model()
-    allowed_roles = ["admin", "collaborator"]
+    allowed_roles = ["admin"]
     list_display = ["username", "email", "is_active", "role", "date_joined"]
 
 

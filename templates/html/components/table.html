@@ -1,9 +1,10 @@
 {% load django_bootstrap5 %}
-
+<!-- prettier-ignore -->
 <div class="row justify-content-center">
   <div class="col-8 mx-auto">
     <div class="d-flex mb-3">
       {% bootstrap_messages %}
+      {% if user.role == "admin" %}
       <div class="ms-auto">
         <a
           href="{% url table_config.create_url_name %}"
@@ -11,6 +12,7 @@
           >{{ table_config.title_create }}</a
         >
       </div>
+      {% endif %}
     </div>
     <!-- prettier-ignore -->
     {% include "html/components/modal.html" %}
@@ -22,7 +24,7 @@
             {% for col in table_config.columns %}
             <th scope="col">{{ col.label }}</th>
             {% endfor %}
-            <th scope="col" colspan="2">Acciones</th>
+            <th scope="col" colspan="{{ table_config.action_count }}">Acciones</th>
           </tr>
         </thead>
         <tbody class="table-group-divider">
@@ -36,6 +38,21 @@
                 <i class="bi bi-pencil-square"></i>
               </a>
             </td>
+            {% if table_config.assign_url_name %}
+            <td>
+              {% if user.role == "admin" %}
+                <a href="{% url table_config.assign_url_name row.pk %}">
+                  <i class="bi bi-person-check"></i>
+                </a>
+              {% endif %}
+            </td>
+            {% endif %} {% if table_config.update_state_url_name %}
+            <td>
+              <a href="{% url table_config.update_state_url_name row.pk %}">
+                <i class="bi bi-arrow-repeat"></i>
+              </a>
+            </td>
+            {% endif %}
             <td>
               <button
                 class="btn p-0 m-0"
@@ -61,4 +78,3 @@
     </div>
   </div>
 </div>
-

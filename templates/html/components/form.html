@@ -39,11 +39,12 @@
             {% elif request.resolver_match.view_name == "task:create_task" or request.resolver_match.view_name == "accounts:create_user" %}
                 {% bootstrap_button "Crear" button_type="submit" button_class="btn-success" %}
 
-            {% elif request.resolver_match.view_name == "task:update_task" or request.resolver_match.view_name == "accounts:update_user" %}
+            {% elif request.resolver_match.view_name == "task:update_task" or request.resolver_match.view_name == "task:assign_task" or request.resolver_match.view_name == "task:update_state_task" or request.resolver_match.view_name == "accounts:update_user" %}
                 {% bootstrap_button "Editar" button_type="submit" button_class="btn-warning" %}
 
             {% elif request.resolver_match.view_name == "task:delete_task" or request.resolver_match.view_name == "accounts:delete_user" %}
                 {% bootstrap_button "Eliminar" button_type="submit" button_class="btn-danger" %}
+
             {% endif %}
 
           </form>

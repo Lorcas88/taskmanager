@@ -11,7 +11,9 @@
     </div>
     <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
       {% if user.is_authenticated %}
-      <li><a href="{% url 'accounts:index_user' %}" class="nav-link px-2">Usuarios</a></li>
+        {% if user.role == "admin" %}
+        <li><a href="{% url 'accounts:index_user' %}" class="nav-link px-2">Usuarios</a></li>
+        {% endif %}
       <li><a href="{% url 'task:index_task' %}" class="nav-link px-2">Tareas</a></li>
       {% else %}
       <li><a href="{% url 'index' %}" class="nav-link px-2">Inicio</a></li>
