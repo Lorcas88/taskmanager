@@ -1,5 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
+from django.views.generic import ListView
 
 class RoleRequiredMixin(LoginRequiredMixin):
     allowed_roles = []

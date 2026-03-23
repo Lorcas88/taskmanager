@@ -1,6 +1,5 @@
 from datetime import date, datetime
 
-from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse_lazy
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
@@ -84,7 +83,7 @@ class BaseEntityListView(RoleRequiredMixin, ListView):
         return context
 
 
-# =============== Appointment =============== #
+# =============== Taks =============== #
 class TaskIndexView(BaseEntityListView):
     model = Task
     allowed_roles = ["admin", "collaborator"]

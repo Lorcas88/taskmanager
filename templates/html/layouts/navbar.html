@@ -16,8 +16,8 @@
         >
       </li>
       {% if user.is_authenticated %}
-      <li><a href="#" class="nav-link px-2">Usuarios</a></li>
-      <li><a href="#" class="nav-link px-2">Tareas</a></li>
+      <li><a href="{% url 'accounts:index_user' %}" class="nav-link px-2">Usuarios</a></li>
+      <li><a href="{% url 'task:index_task' %}" class="nav-link px-2">Tareas</a></li>
       {% endif %}
     </ul>
     <div class="col-md-3 text-end">
